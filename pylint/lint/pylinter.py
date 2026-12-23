@@ -412,6 +412,8 @@ class PyLinter(
         )
         self.fail_on_symbols: list[str] = []
         """List of message symbols on which pylint should fail, set by --fail-on."""
+        self._ignored_for_useless_suppression: frozenset[str] = frozenset()
+        """Message ids set by --ignored-checks-for-useless-suppression."""
         self._error_mode = False
 
         reporters.ReportsHandlerMixIn.__init__(self)
@@ -653,6 +655,34 @@ class PyLinter(
             for reporter in self.reporter._sub_reporters:
                 if isinstance(reporter, ColorizedTextReporter):
                     reporter.set_fail_on_symbols(self.fail_on_symbols)
+
+    def load_ignored_checks_for_useless_suppression(self) -> None:
+        """Convert the messages given in the option to message ids."""
+        option = "--ignored-checks-for-useless-suppression"
+        msgids: set[str] = set()
+        for msgid_or_symbol in self.config.ignored_checks_for_useless_suppression:
+            try:
+                definitions = self.msgs_store.get_message_definitions(msgid_or_symbol)
+            except (
+                exceptions.DeletedMessageError,
+                exceptions.MessageBecameExtensionError,
+            ) as e:
+                self.add_message(
+                    "useless-option-value",
+                    line=0,
+                    args=(option, str(e)),
+                    confidence=HIGH,
+                )
+            except exceptions.UnknownMessageError:
+                self.add_message(
+                    "unknown-option-value",
+                    line=0,
+                    args=(option, msgid_or_symbol),
+                    confidence=HIGH,
+                )
+            else:
+                msgids.update(definition.msgid for definition in definitions)
+        self._ignored_for_useless_suppression = frozenset(msgids)
 
     def disable_reporters(self) -> None:
         """Disable all reporters."""
@@ -950,7 +980,7 @@ class PyLinter(
 
         # warn about spurious inline messages handling
         spurious_messages = self.file_state.iter_spurious_suppression_messages(
-            self.msgs_store
+            self.msgs_store, self._ignored_for_useless_suppression
         )
         for msgid, line, args in spurious_messages:
             self.add_message(msgid, line, None, args)
@@ -992,7 +1022,7 @@ class PyLinter(
             raise astroid.AstroidError from e
         # warn about spurious inline messages handling
         spurious_messages = self.file_state.iter_spurious_suppression_messages(
-            self.msgs_store
+            self.msgs_store, self._ignored_for_useless_suppression
         )
         for msgid, line, args in spurious_messages:
             self.add_message(msgid, line, None, args)

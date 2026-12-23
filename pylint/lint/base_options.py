@@ -226,6 +226,26 @@ def _make_linter_options(linter: PyLinter) -> Options:
             },
         ),
         (
+            "ignored-checks-for-useless-suppression",
+            {
+                "type": "csv",
+                "metavar": "<msg ids>",
+                "default": (
+                    "deprecated-argument",
+                    "deprecated-class",
+                    "deprecated-decorator",
+                    "deprecated-method",
+                    "deprecated-module",
+                ),
+                "group": "Messages control",
+                "help": "List of messages for which useless-suppression is never "
+                "emitted. This is useful for messages that depend on the python "
+                "version, the platform or the configuration used to run pylint. "
+                "The value replaces the default one. cyclic-import and "
+                "duplicate-code are always ignored.",
+            },
+        ),
+        (
             "msg-template",
             {
                 "type": "string",

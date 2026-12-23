@@ -200,3 +200,18 @@ Detecting useless disables
 As pylint gets better and false positives are removed,
 disables that became useless can accumulate and clutter the code.
 In order to clean them you can enable the ``useless-suppression`` warning.
+
+A message that depends on the python version, the platform or the configuration used
+to run pylint can be useful to disable in one run and not in another. List such messages
+in the ``ignored-checks-for-useless-suppression`` option, and ``useless-suppression`` is
+never emitted for them:
+
+.. code-block:: toml
+
+    [tool.pylint."messages control"]
+    enable = ["useless-suppression"]
+    ignored-checks-for-useless-suppression = ["no-name-in-module", "deprecated-method"]
+
+The value replaces the default one, which is the ``deprecated-*`` messages. Use an empty
+value to check these messages too. ``cyclic-import`` and ``duplicate-code`` are always
+ignored, because they are emitted once every file is linted.

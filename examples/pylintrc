@@ -467,6 +467,16 @@ disable=raw-checker-failed,
 # it should appear only once). See also the "--disable" option for examples.
 enable=
 
+# List of messages for which useless-suppression is never emitted. This is
+# useful for messages that depend on the python version, the platform or the
+# configuration used to run pylint. The value replaces the default one. cyclic-
+# import and duplicate-code are always ignored.
+ignored-checks-for-useless-suppression=deprecated-argument,
+                                       deprecated-class,
+                                       deprecated-decorator,
+                                       deprecated-method,
+                                       deprecated-module
+
 
 [METHOD_ARGS]
 

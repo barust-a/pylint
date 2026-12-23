@@ -105,19 +105,12 @@ HUMAN_READABLE_TYPES = {
     "typealias": "type alias",
 }
 
-# ignore some messages when emitting useless-suppression:
-# - cyclic-import: can show false positives due to incomplete context
-# - deprecated-{module, argument, class, method, decorator}:
-#   can cause false positives for multi-interpreter projects
-#   when linting with an interpreter on a lower python version
+# These messages are emitted once every file is linted, too late to know in a
+# file if disabling them was useful. Other messages can be ignored with the
+# 'ignored-checks-for-useless-suppression' option.
 INCOMPATIBLE_WITH_USELESS_SUPPRESSION = frozenset(
     [
         "R0401",  # cyclic-import
-        "W0402",  # deprecated-module
-        "W1505",  # deprecated-method
-        "W1511",  # deprecated-argument
-        "W1512",  # deprecated-class
-        "W1513",  # deprecated-decorator
         "R0801",  # duplicate-code
     ]
 )

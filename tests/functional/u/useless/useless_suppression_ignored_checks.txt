@@ -1,0 +1,2 @@
+useless-suppression:6:0:None:None::Useless suppression of 'unused-argument':UNDEFINED
+useless-suppression:7:0:None:None::Useless suppression of 'deprecated-method':UNDEFINED

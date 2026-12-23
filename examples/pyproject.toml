@@ -445,3 +445,14 @@ miscellaneous.notes = [ "FIXME", "XXX", "TODO" ]
   "use-symbolic-message-instead",
   "useless-suppression",
 ]
+# List of messages for which useless-suppression is never emitted. This is useful
+# for messages that depend on the python version, the platform or the
+# configuration used to run pylint. The value replaces the default one. cyclic-
+# import and duplicate-code are always ignored.
+"messages control".ignored-checks-for-useless-suppression = [
+  "deprecated-argument",
+  "deprecated-class",
+  "deprecated-decorator",
+  "deprecated-method",
+  "deprecated-module",
+]

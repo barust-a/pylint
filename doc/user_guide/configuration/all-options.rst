@@ -229,6 +229,15 @@ Standard Checkers
 **Default:**  ``(re.compile('^\\.#'),)``
 
 
+.. _ignored-checks-for-useless-suppression-option:
+
+--ignored-checks-for-useless-suppression
+""""""""""""""""""""""""""""""""""""""""
+*List of messages for which useless-suppression is never emitted. This is useful for messages that depend on the python version, the platform or the configuration used to run pylint. The value replaces the default one. cyclic-import and duplicate-code are always ignored.*
+
+**Default:**  ``('deprecated-argument', 'deprecated-class', 'deprecated-decorator', 'deprecated-method', 'deprecated-module')``
+
+
 .. _ignored-modules-option:
 
 --ignored-modules
@@ -514,6 +523,8 @@ Standard Checkers
    ignore-paths = []
 
    ignore-patterns = ["^\\.#"]
+
+   ignored-checks-for-useless-suppression = ["deprecated-argument", "deprecated-class", "deprecated-decorator", "deprecated-method", "deprecated-module"]
 
    ignored-modules = []
 

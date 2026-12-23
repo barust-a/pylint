@@ -202,6 +202,9 @@ def _config_initialization(  # pylint: disable=too-many-statements
     # Now that fail_on messages are enabled, pass them to colorized reporter
     linter.pass_fail_on_config_to_color_reporter()
 
+    # Plugins can define the messages listed in this option too
+    linter.load_ignored_checks_for_useless_suppression()
+
     linter._parse_error_mode()
 
     # Link the base Namespace object on the current directory
