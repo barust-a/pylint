@@ -160,6 +160,21 @@ def _is_singledispatchmethod_registration(node: nodes.FunctionDef) -> bool:
     return False
 
 
+def _in_exclusive_cases(node: nodes.NodeNG, other: nodes.NodeNG) -> bool:
+    """Check if two nodes are in the bodies of different cases of the same match."""
+    # The statement of a name bound by a pattern or a guard is the match itself, so
+    # such a name is not in a case body: it stays bound when a later case runs.
+    cases = {
+        ancestor.parent: ancestor
+        for ancestor in node.statement().node_ancestors()
+        if isinstance(ancestor, nodes.MatchCase)
+    }
+    return any(
+        cases.get(ancestor.parent, ancestor) is not ancestor
+        for ancestor in other.statement().node_ancestors()
+    )
+
+
 class BasicErrorChecker(_BasicChecker):
     msgs = {
         "E0100": (
@@ -608,10 +623,16 @@ class BasicErrorChecker(_BasicChecker):
             if not (isinstance(i.parent, nodes.AnnAssign) and i.parent.simple)
         ]
         defined_self = next(
-            (local for local in redefinitions if not utils.is_overload_stub(local)),
+            (
+                local
+                for local in redefinitions
+                if not utils.is_overload_stub(local)
+                and not astroid.are_exclusive(node, local)
+                and not _in_exclusive_cases(node, local)
+            ),
             node,
         )
-        if defined_self is not node and not astroid.are_exclusive(node, defined_self):
+        if defined_self is not node:
             # Additional checks for methods which are not considered
             # redefined, since they are already part of the base API.
             if (

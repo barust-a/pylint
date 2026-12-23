@@ -1,0 +1,6 @@
+function-redefined:59:12:59:23:twice_in_one_case.prepare:function already defined line 57:UNDEFINED
+function-redefined:70:8:70:19:twice_in_one_branch.prepare:function already defined line 68:UNDEFINED
+function-redefined:79:12:79:23:before_and_after_the_match.prepare:function already defined line 76:UNDEFINED
+function-redefined:81:4:81:15:before_and_after_the_match.prepare:function already defined line 76:UNDEFINED
+function-redefined:93:12:93:23:in_two_matches.prepare:function already defined line 89:UNDEFINED
+function-redefined:103:12:103:23:bound_by_a_pattern_whose_guard_failed.prepare:function already defined line 100:UNDEFINED

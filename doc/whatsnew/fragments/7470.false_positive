@@ -1,0 +1,6 @@
+Fix a false positive for ``function-redefined`` when a function, method or class is
+defined in several cases of the same ``match`` statement. A name defined twice in the
+same ``case``, ``if`` or ``try`` branch is now also reported when another branch
+defines it first.
+
+Closes #7470
